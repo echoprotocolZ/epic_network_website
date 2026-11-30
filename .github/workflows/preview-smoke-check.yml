@@ -21,9 +21,9 @@ jobs:
           test -s index.html
           test -s echo-protocol-z-whitepaper.html
           grep -Fq 'href="echo-protocol-z-whitepaper.html"' index.html
-          grep -Fq 'Version 0.2' echo-protocol-z-whitepaper.html
+          grep -Fq 'Version 0.3' echo-protocol-z-whitepaper.html
           grep -Fq 'Echo Logic' echo-protocol-z-whitepaper.html
-          grep -Fq 'Independent audit' echo-protocol-z-whitepaper.html
+          grep -Fq 'Independent contract and cryptographic security audit remains outstanding.' echo-protocol-z-whitepaper.html
       - name: Verify public GitHub Pages after deployment delay
         shell: bash
         run: |
@@ -33,7 +33,8 @@ jobs:
             if curl -fLsS --max-time 20 "$base/" -o /tmp/epic-index.html &&
                curl -fLsS --max-time 20 "$base/echo-protocol-z-whitepaper.html" -o /tmp/epic-whitepaper.html &&
                grep -Fq 'echo-protocol-z-whitepaper.html' /tmp/epic-index.html &&
-               grep -Fq 'Version 0.2' /tmp/epic-whitepaper.html &&
+               grep -Fq 'Version 0.3' /tmp/epic-whitepaper.html &&
+               grep -Fq 'Independent contract and cryptographic security audit remains outstanding.' /tmp/epic-whitepaper.html &&
                grep -Fq 'Echo Logic' /tmp/epic-whitepaper.html; then
               echo "Public homepage and updated whitepaper verified."
               exit 0
